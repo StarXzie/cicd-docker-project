@@ -1,0 +1,6 @@
+services:
+  web:
+    image: starzie/cicd-docker-project:latest
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
