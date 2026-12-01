@@ -41,3 +41,7 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/cicd-docker-project:latest
+      - name: Health check
+        run: |
+          docker run -d --name app -p 3000:3000 ${{ secrets.DOCKERHUB_USERNAME }}/cicd-docker-project:latest
+          curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000
